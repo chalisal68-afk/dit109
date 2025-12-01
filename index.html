@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AntiGravity — หน้าเว็บตัวอย่าง</title>
+  <meta name="description" content="หน้าเว็บตัวอย่างธีม 'antigravity' — การ์ดลอยได้ พร้อมเอฟเฟกต์และการโต้ตอบเล็กน้อย" />
+  <style>
+    /* เบสิกรีเซ็ต */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans',sans-serif;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#070f2a 0%,#0b2548 60%);color:#eef2ff}
+
+    /* container */
+    .wrap{width:min(1100px,96%);padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#7de4ff,#b98bff);display:grid;place-items:center;font-weight:700;color:#031026;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+    h1{font-size:20px}
+    p.lead{opacity:.85;font-size:14px}
+
+    /* grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:540px){.grid{grid-template-columns:1fr}}
+
+    /* floating card */
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border-radius:16px;padding:18px;backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(2,6,23,.6);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.05);transform-style:preserve-3d}
+    .card h3{font-size:16px;margin-bottom:8px}
+    .card p{font-size:13px;line-height:1.45;color:#dbe8ff}
+
+    /* floating animation different delays */
+    @keyframes floatY{0%{transform:translateY(0) rotateX(0) translateZ(0)}50%{transform:translateY(-10px) rotateX(2deg) translateZ(6px)}100%{transform:translateY(0) rotateX(0) translateZ(0)}}
+    .card.f1{animation:floatY 6s ease-in-out infinite}
+    .card.f2{animation:floatY 5.2s ease-in-out infinite}
+    .card.f3{animation:floatY 7.1s ease-in-out infinite}
+
+    /* glow elements */
+    .glow{position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;filter:blur(36px);opacity:.55;background:radial-gradient(circle at 30% 30%,rgba(125,228,255,.9),rgba(185,139,255,.6),transparent 60%)}
+
+    /* interactive tilt with pointer */
+    .card[data-tilt]{transition:transform .15s ease-out}
+
+    /* callout */
+    .cta{margin-top:18px;display:flex;gap:10px;align-items:center}
+    .btn{background:linear-gradient(90deg,#63d0ff,#b987ff);padding:10px 14px;border-radius:10px;color:#031026;font-weight:600;border:none;cursor:pointer;box-shadow:0 6px 18px rgba(98,98,255,.08)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,.08);padding:10px 12px;border-radius:10px;color:#dbe8ff;cursor:pointer}
+
+    footer{margin-top:18px;font-size:12px;opacity:.8}
+
+    /* small UI: form */
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);color:inherit}
+    input::placeholder,textarea::placeholder{color:rgba(235,245,255,.5)}
+
+    /* subtle stars background */
+    .stars{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px);background-size:120px 120px;opacity:.12}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AG</div>
+        <div>
+          <h1>AntiGravity — หน้าเว็บตัวอย่าง</h1>
+          <p class="lead">การ์ดลอยได้, เอฟเฟกต์เบลอ และ interaction เล็กน้อย — โค้ดทั้งหมดอยู่ในไฟล์เดียว</p>
+        </div>
+      </div>
+      <div>
+        <button class="ghost" id="themeBtn">สลับโหมด</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card f1" data-tilt>
+        <div class="glow"></div>
+        <h3>โปรเจกต์ลอยได้</h3>
+        <p>ตัวอย่างการ์ดที่ลอยขึ้นลงด้วย animation CSS และรับการเอียงตามเมาส์ด้วย JavaScript — เหมาะเป็นหน้าพอร์ตหรือหน้าผลงานสั้น ๆ</p>
+        <div class="cta">
+          <button class="btn" onclick="alert('ขอบคุณที่คลิก!')">ทดลอง</button>
+          <button class="ghost" onclick="copySnippet()">คัดลอก</button>
+        </div>
+      </section>
+
+      <section class="card f2" data-tilt>
+        <h3>แบบฟอร์มติดต่อ</h3>
+        <form onsubmit="event.preventDefault();sendContact()">
+          <input type="text" id="name" placeholder="ชื่อของคุณ" required />
+          <input type="email" id="email" placeholder="อีเมล" required />
+          <textarea id="msg" rows="4" placeholder="ข้อความ..." required></textarea>
+          <div style="display:flex;gap:10px"><button class="btn">ส่งข้อความ</button><button class="ghost" type="reset">รีเซ็ต</button></div>
+        </form>
+      </section>
+
+      <section class="card f3" data-tilt>
+        <h3>เกี่ยวกับ</h3>
+        <p>หน้าเว็บตัวอย่างนี้ออกแบบมาให้โหลดเร็ว ปรับได้ง่าย และอ่านโค้ดง่าย — เหมาะสำหรับทดสอบไอเดีย หรือใช้เป็นเทมเพลตเริ่มต้น</p>
+        <footer>สร้างโดย ChatGPT — เปิดไฟล์นี้ในเบราเซอร์หรือ IDE เช่น Antigravity เพื่อทดลอง</footer>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    // Tilt interaction ตามเมาส์ (เบา ๆ)
+    const cards = document.querySelectorAll('.card[data-tilt]');
+    cards.forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 .. 0.5
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rx = (y * 6).toFixed(2);
+        const ry = (x * -8).toFixed(2);
+        card.style.transform = `translateZ(12px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      card.addEventListener('pointerleave', () => card.style.transform = 'translateZ(0) rotateX(0) rotateY(0)');
+    });
+
+    // theme toggle (very small)
+    const themeBtn = document.getElementById('themeBtn');
+    let dark = true;
+    themeBtn.addEventListener('click', () => {
+      dark = !dark;
+      if(!dark){
+        document.body.style.background = 'linear-gradient(180deg,#f7fbff,#eafff9)';
+        document.body.style.color = '#031026';
+      } else {
+        document.body.style.background = 'linear-gradient(180deg,#070f2a 0%,#0b2548 60%)';
+        document.body.style.color = '#eef2ff';
+      }
+    });
+
+    function sendContact(){
+      const name = document.getElementById('name').value;
+      alert(`ขอบคุณ ${name} — แบบฟอร์มส่งสำเร็จ (ตัวอย่าง)`);
+      document.querySelector('form').reset();
+    }
+
+    function copySnippet(){
+      const sample = 'AntiGravity demo — ลองนำโค้ดไปแก้ไขต่อได้เลย';
+      navigator.clipboard?.writeText(sample).then(()=>alert('คัดลอกข้อความตัวอย่างแล้ว'));
+    }
+  </script>
+</body>
+</html>
